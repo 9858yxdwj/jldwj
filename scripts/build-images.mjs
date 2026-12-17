@@ -8,8 +8,8 @@
  *   - 老炮怀旧手游平台（游昕网络）官网 http://www.paogf.com
  *   - 《小小屠龙》手游官网       https://xxtlxz.cn
  *   - 《桃园：将帅录》手游官网   https://lzgzb.com
- *   - 《露娜2：拾光之约》官网    https://luna.7long.com/（露娜封面 / 图标）
- *   - 《露娜》端游：站方提供的「露娜端游素材.zip」内的游戏内截图
+ *   - 《露娜2：拾光之约》官网    https://luna.7long.com/（封面 / 图标）
+ *   - 站方提供的「露娜端游素材.zip」内的游戏内截图（《露娜2：拾光之约》画廊用）
  *     （本地素材，无外部 URL；不随仓库提交，已生成的 webp 在 public/ 中）
  *
  * 说明：图片版权归各游戏运营方所有，本站仅作测评/介绍用途，
@@ -61,7 +61,7 @@ const SOURCE_URLS = {
   'g-xiuxian-icon.png': `${PAOGF}/static/upload/image/20260210/1770691813498735.png`,
   'g-jianyi-wide.jpg': `${PAOGF}/static/upload/image/20260712/1783840814317085.jpg`,
   'g-jianyi-icon.webp': `${PAOGF}/static/upload/image/20260712/1783840756756371.webp`,
-  // 《露娜2：拾光之约》官网：首页主 banner（1280×720）与「露娜」月亮 logo
+  // 《露娜2：拾光之约》官网：首页主 banner（1280×720）与官网月亮 logo
   'luna-web-cover.jpg': `${LUNA}/static/images/index/banner1.jpg`,
   'luna-web-icon.png': `${LUNA}/static/images/logo.png`,
 };
@@ -144,7 +144,7 @@ const jobs = [
   ['g-jianyi-wide.jpg', 'covers/jian-yu-yi.webp', COVER],
   ['g-jianyi-icon.webp', 'icons/jian-yu-yi.webp', ICON],
 
-  // ===== 露娜：官网封面 / 图标 + 站方提供的游戏内截图 =====
+  // ===== 《露娜2：拾光之约》：官网封面 / 图标 + 站方提供的游戏内截图 =====
   ['luna-web-cover.jpg', 'covers/luna.webp', COVER],
   ['luna-web-icon.png', 'icons/luna.webp', ICON],
   ['luna-shot-1.png', 'shots/luna-1.webp', SHOT], // 创角界面（人类/精灵、战士/法师/刺客）

@@ -23,7 +23,7 @@ const jsonLd = {
   genre: game.category,
   url: pageUrl,
   image: new URL(game.cover, Astro.site ?? Astro.url).href,
-  // 收费模式未核实的游戏不虚构 Offer（如站方提供素材的《露娜》）
+  // 收费模式未核实的游戏不虚构 Offer（如站方提供素材的《露娜2：拾光之约》）
   ...(game.price && { offers: { '@type': 'Offer', price: game.price, availability: 'https://schema.org/InStock' } }),
 };
 const breadcrumbLd = {
