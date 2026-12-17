@@ -1,15 +1,18 @@
 ---
-// 本期主推：官方 banner 大图 + 渐变遮罩，按当前主推数量自适应副标题
+// 本期主推：官方 banner 大图 + 渐变遮罩，副标题随主推数量与分类自适应，不写死游戏
 import { featuredGames } from '../data/games';
 import Icon from './Icon.astro';
 
 const BASE = import.meta.env.BASE_URL;
+const sub = featuredGames.length > 1
+  ? '结论先行：按玩法特色对比，再决定投入时间'
+  : `结论先行：本期主打 ${featuredGames[0]?.category ?? '收录游戏'}，玩法与资料来源见下方测评`;
 ---
 
 <div class="section-title" id="spotlight">
   <h2>✨ 本期主推</h2>
   <span class="badge">PICK</span>
-  <span class="sub">{featuredGames.length > 1 ? '结论先行：一款主打三国策略博弈，一款主打复古打宝与自由交易' : '结论先行：主打三国策略博弈，出手顺序与阵容克制比数值更重要'}</span>
+  <span class="sub">{sub}</span>
 </div>
 
 <div class="spotlight-grid">

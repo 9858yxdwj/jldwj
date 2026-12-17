@@ -8,7 +8,7 @@
  *   - 老炮怀旧手游平台（游昕网络）官网 http://www.paogf.com
  *   - 《小小屠龙》手游官网       https://xxtlxz.cn
  *   - 《桃园：将帅录》手游官网   https://lzgzb.com
- *   - 《露娜2：拾光之约》官网    https://luna.7long.com/（封面 / 图标）
+ *   - 《露娜2：拾光之约》官网    https://luna.7long.com/（封面 / Hero 大图 / 图标）
  *   - 站方提供的「露娜端游素材.zip」内的游戏内截图（《露娜2：拾光之约》画廊用）
  *     （本地素材，无外部 URL；不随仓库提交，已生成的 webp 在 public/ 中）
  *
@@ -109,11 +109,13 @@ const COVER = { width: 800, height: 450, fit: 'cover', quality: 76 };
 // Hero / 主推卡背景只作模糊铺底与暗遮罩，1440×810 q78 已足够；
 // 相比原 1600×900 q86 可省约一半体积，直接缩短首屏 LCP。
 const BANNER = { width: 1440, height: 810, fit: 'cover', quality: 78 };
+// 露娜官网主 banner 细节较密；只作模糊铺底 + 暗遮罩，q70 已足够，避免首屏体积过大
+const BANNER_LUNA = { ...BANNER, quality: 70 };
 const ICON = { width: 128, height: 128, fit: 'cover', quality: 80 };
 const SHOT = { width: 720, height: 405, fit: 'contain', quality: 74, bg: '#0e1016' };
 
 const jobs = [
-  // ===== 两款主推：封面 / Hero 大图 / 图标 =====
+  // ===== 主推（含原主推，图片保留待恢复）：封面 / Hero 大图 / 图标 =====
   ['taoyuan-banner.webp', 'covers/taoyuan-jiangshuailu.webp', COVER],
   ['taoyuan-banner.webp', 'banners/taoyuan-jiangshuailu.webp', BANNER],
   ['taoyuan-icon.webp', 'icons/taoyuan-jiangshuailu.webp', ICON],
@@ -144,8 +146,9 @@ const jobs = [
   ['g-jianyi-wide.jpg', 'covers/jian-yu-yi.webp', COVER],
   ['g-jianyi-icon.webp', 'icons/jian-yu-yi.webp', ICON],
 
-  // ===== 《露娜2：拾光之约》：官网封面 / 图标 + 站方提供的游戏内截图 =====
+  // ===== 《露娜2：拾光之约》（本期主推）：官网封面 / Hero 大图 / 图标 + 站方提供的游戏内截图 =====
   ['luna-web-cover.jpg', 'covers/luna.webp', COVER],
+  ['luna-web-cover.jpg', 'banners/luna.webp', BANNER_LUNA],
   ['luna-web-icon.png', 'icons/luna.webp', ICON],
   ['luna-shot-1.png', 'shots/luna-1.webp', SHOT], // 创角界面（人类/精灵、战士/法师/刺客）
   ['luna-shot-2.png', 'shots/luna-2.webp', SHOT], // 阿克勒港口
