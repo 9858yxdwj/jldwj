@@ -8,6 +8,8 @@
  *   - 老炮怀旧手游平台（游昕网络）官网 http://www.paogf.com
  *   - 《小小屠龙》手游官网       https://xxtlxz.cn
  *   - 《桃园：将帅录》手游官网   https://lzgzb.com
+ *   - 《露娜》端游：站方提供的「露娜端游素材.zip」内的宣传图与游戏内截图
+ *     （本地素材，无外部 URL；不随仓库提交，已生成的 webp 在 public/ 中）
  *
  * 说明：图片版权归各游戏运营方所有，本站仅作测评/介绍用途，
  *       已在页面底部标注来源。若需商用请先取得授权。
@@ -57,9 +59,14 @@ const SOURCE_URLS = {
   'g-xiuxian-icon.png': `${PAOGF}/static/upload/image/20260210/1770691813498735.png`,
   'g-jianyi-wide.jpg': `${PAOGF}/static/upload/image/20260712/1783840814317085.jpg`,
   'g-jianyi-icon.webp': `${PAOGF}/static/upload/image/20260712/1783840756756371.webp`,
-  'g-moli-wide.jpg': `${PAOGF}/static/upload/image/20260213/1770951578858153.jpg`,
-  'g-moli-icon.png': `${PAOGF}/static/upload/image/20260210/1770697104571939.png`,
 };
+
+/** 本地提供的素材（无外部 URL）：源图不入库，已生成的 webp 会被提交 */
+const LOCAL_ONLY = new Set([
+  'luna-cover.jpg', 'luna-icon.png',
+  'luna-shot-1.png', 'luna-shot-2.png', 'luna-shot-3.png',
+  'luna-shot-4.png', 'luna-shot-5.png',
+]);
 
 mkdirSync(SRC, { recursive: true });
 for (const d of ['covers', 'banners', 'icons', 'shots']) mkdirSync(resolve(OUT, d), { recursive: true });
@@ -132,10 +139,24 @@ const jobs = [
   ['g-xiuxian-icon.png', 'icons/xiuxian-jiazu-2.webp', ICON],
   ['g-jianyi-wide.jpg', 'covers/jian-yu-yi.webp', COVER],
   ['g-jianyi-icon.webp', 'icons/jian-yu-yi.webp', ICON],
-  ['g-moli-wide.jpg', 'covers/moli-baobei.webp', COVER],
-  ['g-moli-icon.png', 'icons/moli-baobei.webp', ICON],
+
+  // ===== 露娜端游：站方提供的宣传图 + 游戏内截图 =====
+  ['luna-cover.jpg', 'covers/luna.webp', COVER],
+  ['luna-icon.png', 'icons/luna.webp', ICON],
+  ['luna-shot-1.png', 'shots/luna-1.webp', SHOT], // 创角界面（人类/精灵、战士/法师/刺客）
+  ['luna-shot-2.png', 'shots/luna-2.webp', SHOT], // 阿克勒港口
+  ['luna-shot-3.png', 'shots/luna-3.webp', SHOT], // 摆摊 / 购入商店
+  ['luna-shot-4.png', 'shots/luna-4.webp', SHOT], // 背包 / 装备界面
+  ['luna-shot-5.png', 'shots/luna-5.webp', SHOT], // 野外场景
 ];
 
 console.log(`生成 ${jobs.length} 张图片 ...`);
-for (const [src, out, spec] of jobs) await emit(src, out, spec);
+for (const [src, out, spec] of jobs) {
+  // 本地素材不入库：源图缺失时，若成品已存在就跳过，避免重新构建报错
+  if (LOCAL_ONLY.has(src) && !existsSync(resolve(SRC, src)) && existsSync(resolve(OUT, out))) {
+    console.log(`  · 跳过 ${out}（本地素材，成品已存在）`);
+    continue;
+  }
+  await emit(src, out, spec);
+}
 console.log(`✅ 完成，输出目录：${OUT}`);

@@ -133,19 +133,25 @@
   },
   {
     "id": "g08",
-    "slug": "moli-baobei",
-    "title": "魔力宝贝回忆十宠版",
-    "category": "回合养成",
+    "slug": "luna",
+    "title": "露娜",
+    "category": "Q版 MMORPG",
     "badge": "hot",
-    "cover": "/images/covers/moli-baobei.webp",
-    "icon": "/images/icons/moli-baobei.webp",
+    "cover": "/images/covers/luna.webp",
+    "icon": "/images/icons/luna.webp",
     "status": "以官方为准",
-    "description": "经典回合制 IP 衍生版本，围绕宠物收集与阵容搭配展开，整体节奏偏休闲。本站未做实测，具体玩法与版本内容以官方公告为准。",
-    "platform": ["Android", "iOS"],
-    "tags": ["回合制", "宠物收集", "阵容搭配", "怀旧"],
+    "description": "结论先行：适合偏爱 Q 版 3D、慢节奏社交与自由转职的怀旧端游玩家。以浮空「蓝色大地」为舞台，人类 / 精灵双族起步，战士、法师、游侠等基础职业配合多阶转职（法师二转巫师 / 修士）；摆摊交易、表情动作、配对副本、挂机辅助等社交休闲玩法是主要特色。本页图片为站方提供的游戏内截图与宣传图，本站未做实测，开服、版本与收费信息以官方公告为准。",
+    "platform": ["PC"],
+    "tags": ["Q版3D", "自由转职", "摆摊交易", "社交互动", "怀旧端游"],
     "rating": null,
-    "price": "免费下载",
-    "developer": "老炮怀旧手游平台 paogf.com",
-    "screenshots": []
+    "price": "",
+    "developer": "站方提供的游戏内截图与宣传图；原版《LUNA Online》由韩国 EYA Interactive 开发，当前运营与版本信息以官方公告为准",
+    "screenshots": [
+      "/images/shots/luna-1.webp",
+      "/images/shots/luna-2.webp",
+      "/images/shots/luna-3.webp",
+      "/images/shots/luna-4.webp",
+      "/images/shots/luna-5.webp"
+    ]
   }
 ]
